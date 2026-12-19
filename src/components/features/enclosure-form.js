@@ -98,7 +98,7 @@ export function EnclosureForm({ enclosure, onSaved, onCancel }) {
       {formError && (
         <p
           role="alert"
-          className="rounded-control border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+          className="rounded-control border border-attention/30 bg-attention-tint px-3 py-2 text-sm text-ink"
         >
           {formError}
         </p>

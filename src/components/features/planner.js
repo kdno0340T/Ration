@@ -50,7 +50,7 @@ export function Planner() {
 
   return (
     <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-      <div className="no-print grid gap-4 rounded-card border border-border bg-background/70 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(14rem,1.3fr)] sm:items-end sm:p-4">
+      <div className="no-print grid gap-4 rounded-card border border-border bg-tinted-panel p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(14rem,1.3fr)] sm:items-end sm:p-4">
         <label className="grid gap-2 text-sm font-medium text-ink">
           Feeding date
           <input
@@ -97,9 +97,9 @@ export function Planner() {
       {error && (
         <div
           role="alert"
-          className="no-print flex flex-col gap-3 rounded-card border border-accent/30 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="no-print flex flex-col gap-3 rounded-card border border-attention/30 bg-attention-tint p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-sm text-accent">{error}</p>
+          <p className="text-sm text-ink">{error}</p>
           <Button variant="secondary" onClick={refetch}>
             Try again
           </Button>
@@ -126,7 +126,7 @@ export function Planner() {
           action={
             <Link
               href="/animals"
-              className="inline-flex min-h-11 items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-primary/5"
+              className="inline-flex min-h-11 items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-tinted-panel"
             >
               Open animals
             </Link>
@@ -140,7 +140,7 @@ export function Planner() {
           action={
             <Link
               href="/animals"
-              className="inline-flex min-h-11 items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-primary/5"
+              className="inline-flex min-h-11 items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-tinted-panel"
             >
               Assign recipes
             </Link>
@@ -187,15 +187,15 @@ export function Planner() {
             </header>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <Card className="bg-background/60 p-4">
+              <Card className="bg-tinted-panel p-4">
                 <p className="type-label">Prepare for this session</p>
-                <p className="mt-1 font-serif text-3xl tabular-nums text-ink">
+                <p className="mt-1 text-3xl font-medium tabular-nums text-ink">
                   <CountUp value={plan.totalMealGrams / 1000} decimals={2} suffix=" kg" />
                 </p>
               </Card>
-              <Card className="bg-background/60 p-4">
+              <Card className="bg-tinted-panel p-4">
                 <p className="type-label">Total across the day</p>
-                <p className="mt-1 font-serif text-3xl tabular-nums text-ink">
+                <p className="mt-1 text-3xl font-medium tabular-nums text-ink">
                   <CountUp value={plan.totalDailyGrams / 1000} decimals={2} suffix=" kg" />
                 </p>
               </Card>
@@ -207,7 +207,7 @@ export function Planner() {
               </h3>
               <div className="overflow-x-auto rounded-card border border-border bg-surface">
                 <table className="w-full min-w-[700px] border-collapse text-left">
-                  <thead className="sticky top-0 z-10 border-b border-border bg-background">
+                  <thead className="sticky top-0 z-10 border-b border-border bg-tinted-panel">
                     <tr>
                       {[
                         "Recipe",
@@ -233,7 +233,7 @@ export function Planner() {
                     {assignedPlans.map((recipe) => (
                       <tr
                         key={recipe.recipeId}
-                        className="border-b border-border align-top transition-colors hover:bg-background/70 last:border-b-0"
+                        className="border-b border-border align-top transition-colors hover:bg-tinted-panel last:border-b-0"
                       >
                         <th
                           scope="row"

@@ -1,31 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f5f0;
-  --surface: #ffffff;
-  --ink: #1c1f1d;
-  --muted: #5f6661;
-  --border: #e4e0d6;
-  --primary: #1f4d3a;
-  --accent: #b4643c;
+  --paper: #efebe2;
+  --surface: #fcfbf8;
+  --border: #d9d3c5;
+  --tinted-panel: #f4f1ea;
+  --ink: #17211c;
+  --muted: #55615a;
+  --forest: #14352a;
+  --forest-hover: #1d4a3a;
+  --sidebar-text: #e6ede8;
+  --sidebar-muted: #9db5a8;
+  --primary: #1f5a43;
+  --primary-hover: #174733;
+  --status-fed: #2e7d4f;
+  --status-fed-tint: #e3eee5;
+  --status-pending: #c08a1e;
+  --status-pending-tint: #f6ebcf;
+  --status-attention: #b4552f;
+  --status-attention-tint: #f4e0d6;
+  --status-neutral: #7a847e;
+  --status-neutral-tint: #e8e5dd;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-timing-function: var(--motion-ease);
   --ease-out: var(--motion-ease);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--paper);
+  --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-tinted-panel: var(--tinted-panel);
+  --color-forest: var(--forest);
+  --color-forest-hover: var(--forest-hover);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-muted: var(--sidebar-muted);
   --color-primary: var(--primary);
-  --color-accent: var(--accent);
+  --color-primary-hover: var(--primary-hover);
+  --color-fed: var(--status-fed);
+  --color-fed-tint: var(--status-fed-tint);
+  --color-pending: var(--status-pending);
+  --color-pending-tint: var(--status-pending-tint);
+  --color-attention: var(--status-attention);
+  --color-attention-tint: var(--status-attention-tint);
+  --color-neutral-status: var(--status-neutral);
+  --color-neutral-status-tint: var(--status-neutral-tint);
   --font-sans: var(--font-dm-sans);
   --font-serif: var(--font-newsreader);
   --radius-control: 0.5rem;
   --radius-card: 0.5rem;
-  --shadow-soft: 0 3px 10px rgb(28 31 29 / 6%);
+  --shadow-soft: 0 3px 10px rgb(23 33 28 / 5%);
 }
 
 * {
@@ -39,7 +66,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--background);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-dm-sans), sans-serif;
   font-variant-numeric: tabular-nums;
@@ -75,7 +102,7 @@ body {
 
 .type-value {
   color: var(--ink);
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-variant-numeric: tabular-nums;
   font-size: 1.875rem;
   font-weight: 400;

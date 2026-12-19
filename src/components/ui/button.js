@@ -2,10 +2,13 @@ import { LoaderCircle } from "lucide-react";
 
 const variants = {
   primary:
-    "border border-primary bg-primary text-surface hover:bg-primary/90 hover:border-primary/90",
+    "border border-primary bg-primary text-surface hover:bg-primary-hover hover:border-primary-hover",
   secondary:
-    "border border-border bg-surface text-ink hover:border-primary/40 hover:bg-primary/5",
-  ghost: "border border-transparent bg-transparent text-ink hover:bg-primary/5",
+    "border border-border bg-surface text-ink hover:border-primary/40 hover:bg-tinted-panel",
+  ghost: "border border-transparent bg-transparent text-ink hover:bg-tinted-panel",
+  fed: "border border-fed bg-fed text-surface hover:bg-fed/90",
+  attention:
+    "border border-attention bg-attention text-surface hover:bg-attention/90",
 };
 
 const sizes = {
@@ -29,7 +32,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`inline-flex items-center justify-center gap-2 rounded-control font-medium transition duration-200 ease-out hover:shadow-soft active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-control font-medium transition duration-200 ease-out hover:shadow-soft active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-55 ${variants[variant] || variants.primary} ${sizes[size]} ${className}`}
       {...props}
     >
       {loading && (

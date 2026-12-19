@@ -32,9 +32,9 @@ function getConditionLabel(condition) {
 
 function getConditionVariant(condition) {
   if (condition === "recovering" || condition === "post_surgery") {
-    return "accent";
+    return "attention";
   }
-  if (condition === "healthy") return "primary";
+  if (condition === "healthy") return "fed";
   return "neutral";
 }
 
@@ -118,7 +118,7 @@ export function AnimalRegistry() {
         actions={<Button onClick={openCreateForm}>Add animal</Button>}
       />
 
-      <div className="grid gap-3 rounded-card border border-border bg-background/70 p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-4">
+      <div className="grid gap-3 rounded-card border border-border bg-tinted-panel p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-4">
         <Input
           label="Search"
           type="search"
@@ -204,9 +204,9 @@ export function AnimalRegistry() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-card border border-accent/30 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-card border border-attention/30 bg-attention-tint p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-sm text-accent">{error}</p>
+          <p className="text-sm text-ink">{error}</p>
           <Button variant="secondary" onClick={refetch}>
             Try again
           </Button>
@@ -244,7 +244,7 @@ export function AnimalRegistry() {
         <>
           <div className="hidden max-h-[calc(100vh-16rem)] overflow-auto rounded-card border border-border bg-surface lg:block">
             <table className="w-full min-w-[920px] border-collapse text-left">
-              <thead className="sticky top-0 z-10 border-b border-border bg-background">
+              <thead className="sticky top-0 z-10 border-b border-border bg-tinted-panel">
                 <tr>
                   {[
                     "Tag",
@@ -304,9 +304,9 @@ export function AnimalRegistry() {
                             : { opacity: 0, y: -4 }
                         }
                         transition={{ duration: reduceMotion ? 0 : durations.micro, ease: easing }}
-                        className="border-b border-border transition-colors hover:bg-background/70 last:border-b-0"
+                        className="border-b border-border transition-colors hover:bg-tinted-panel last:border-b-0"
                       >
-                        <td className="px-3 py-2 text-sm text-muted">
+                        <td className="px-3 py-2 font-mono text-xs text-muted">
                           {animal.tag}
                         </td>
                         <td className="px-3 py-2 text-sm font-medium">
@@ -413,11 +413,13 @@ export function AnimalRegistry() {
                         <div className="min-w-0">
                           <Link
                             href={`/animals/${animal.id}`}
-                            className="inline-flex min-h-11 items-center font-serif text-xl text-ink underline decoration-border underline-offset-4 hover:text-primary"
+                            className="inline-flex min-h-11 items-center text-lg font-medium text-ink underline decoration-border underline-offset-4 hover:text-primary"
                           >
                             {animal.name}
                           </Link>
-                          <p className="mt-1 text-sm text-muted">{animal.tag}</p>
+                          <p className="mt-1 font-mono text-xs text-muted">
+                            {animal.tag}
+                          </p>
                         </div>
                         <Badge dot variant={getConditionVariant(animal.condition)}>
                           {getConditionLabel(animal.condition)}
@@ -518,7 +520,7 @@ export function AnimalRegistry() {
             {deleteError && (
               <p
                 role="alert"
-                className="rounded-control border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+                className="rounded-control border border-attention/30 bg-attention-tint px-3 py-2 text-sm text-ink"
               >
                 {deleteError}
               </p>

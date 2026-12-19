@@ -5,25 +5,8 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-function getReturnPath() {
-  const candidate = new URLSearchParams(window.location.search).get("next");
-  if (!candidate) return "/";
-
-  try {
-    const destination = new URL(candidate, window.location.origin);
-    if (
-      destination.origin === window.location.origin &&
-      destination.pathname !== "/login" &&
-      !destination.pathname.startsWith("/api/")
-    ) {
-      return `${destination.pathname}${destination.search}${destination.hash}`;
-    }
-  } catch {
-    return "/";
-  }
-
-  return "/";
-}
+const LOGIN_HINT =
+  "Demo hint: the password is the app name, Ration (capital R).";
 
 export function LoginForm() {
   const [passcode, setPasscode] = useState("");
@@ -49,7 +32,7 @@ export function LoginForm() {
         return;
       }
 
-      router.replace(getReturnPath());
+      router.replace("/");
     } catch {
       setError("Could not reach the sign-in service. Try again.");
     } finally {
@@ -60,7 +43,9 @@ export function LoginForm() {
   return (
     <main className="grid min-h-screen place-items-center px-5 py-10">
       <section className="w-full max-w-sm rounded-card border border-border bg-surface p-6 shadow-soft sm:p-8">
-        <p className="font-serif text-2xl leading-none text-primary">Ration</p>
+        <p className="font-sans text-2xl font-semibold leading-none text-primary">
+          Ration
+        </p>
         <h1 className="mt-8 font-serif text-3xl leading-tight text-ink">
           Staff sign in
         </h1>
@@ -69,20 +54,23 @@ export function LoginForm() {
         </p>
 
         <form className="mt-7 grid gap-5" onSubmit={handleSubmit}>
-          <Input
-            autoComplete="current-password"
-            autoFocus
-            error={error}
-            label="Staff passcode"
-            name="passcode"
-            onChange={(event) => {
-              setPasscode(event.target.value);
-              if (error) setError("");
-            }}
-            required
-            type="password"
-            value={passcode}
-          />
+          <div className="grid gap-1">
+            <Input
+              autoComplete="current-password"
+              autoFocus
+              error={error}
+              label="Staff passcode"
+              name="passcode"
+              onChange={(event) => {
+                setPasscode(event.target.value);
+                if (error) setError("");
+              }}
+              required
+              type="password"
+              value={passcode}
+            />
+            <p className="type-caption">{LOGIN_HINT}</p>
+          </div>
           <Button
             className="w-full"
             disabled={!passcode}

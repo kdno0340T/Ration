@@ -51,13 +51,13 @@ export function PortionAdvisor({ animal, currentRecipe, currentPortion }) {
 
   return (
     <section className="grid gap-3" aria-labelledby="portion-advisor-title">
-      <h2
-        id="portion-advisor-title"
-        className="type-section-title"
-      >
-        Portion advisor
-      </h2>
-      <Card className="grid gap-4 bg-background/50 p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="portion-advisor-title" className="type-section-title">
+          Portion advisor
+        </h2>
+        <span className="type-label">AI-assisted</span>
+      </div>
+      <Card className="grid gap-4 border-border bg-surface p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-6 text-muted">
             Get a cautious starting portion using this animal&apos;s saved
@@ -73,7 +73,7 @@ export function PortionAdvisor({ animal, currentRecipe, currentPortion }) {
         {error && (
           <p
             role="alert"
-            className="rounded-control border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+            className="rounded-control border border-attention/30 bg-attention-tint px-3 py-2 text-sm text-ink"
           >
             {error}
           </p>
@@ -118,7 +118,7 @@ export function PortionAdvisor({ animal, currentRecipe, currentPortion }) {
                 </h3>
               </div>
 
-              <dl className="grid grid-cols-2 gap-3 rounded-control border border-border bg-background/70 p-3 sm:max-w-md">
+              <dl className="grid grid-cols-2 gap-3 rounded-control border border-border bg-tinted-panel p-3 sm:max-w-md">
                 <div>
                   <dt className="type-label">Per meal</dt>
                   <dd className="mt-1 text-lg font-medium tabular-nums text-ink">

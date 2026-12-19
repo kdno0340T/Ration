@@ -181,7 +181,7 @@ export function AnimalForm({ animal, onSaved, onCancel }) {
       {formError && (
         <p
           role="alert"
-          className="rounded-control border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+          className="rounded-control border border-attention/30 bg-attention-tint px-3 py-2 text-sm text-ink"
         >
           {formError}
         </p>
@@ -278,7 +278,7 @@ export function AnimalForm({ animal, onSaved, onCancel }) {
           ))}
         </Select>
         {animal && (
-          <div className="grid gap-3 rounded-card border border-border bg-background/50 p-3 sm:col-span-2">
+          <div className="grid gap-3 rounded-card border border-border bg-tinted-panel p-3 sm:col-span-2">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-medium text-ink">
@@ -316,7 +316,7 @@ export function AnimalForm({ animal, onSaved, onCancel }) {
             )}
 
             {adviceError && (
-              <p role="alert" className="text-sm text-accent">
+              <p role="alert" className="text-sm text-ink">
                 {adviceError}
               </p>
             )}

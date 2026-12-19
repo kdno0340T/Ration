@@ -118,7 +118,7 @@ export function AnimalDetail({ animalId }) {
   if (rosterError && !animal) {
     return (
       <section className="grid gap-4" role="alert">
-        <p className="text-sm text-accent">{rosterError}</p>
+        <p className="text-sm text-ink">{rosterError}</p>
         <Button variant="secondary" onClick={refetch} className="w-fit">
           Try again
         </Button>
@@ -134,7 +134,7 @@ export function AnimalDetail({ animalId }) {
         action={
           <Link
             href="/animals"
-            className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-primary/5"
+            className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-tinted-panel"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Back to animals
@@ -157,7 +157,7 @@ export function AnimalDetail({ animalId }) {
       <Card className="grid gap-6 p-5 sm:p-7">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="type-caption">{animal.tag}</p>
+            <p className="font-mono text-xs text-muted">{animal.tag}</p>
             <h2 className="type-page-title mt-1">{animal.name}</h2>
           </div>
           <Badge
@@ -165,9 +165,9 @@ export function AnimalDetail({ animalId }) {
             variant={
               animal.condition === "recovering" ||
               animal.condition === "post_surgery"
-                ? "accent"
+                ? "attention"
                 : animal.condition === "healthy"
-                  ? "primary"
+                  ? "fed"
                   : "neutral"
             }
           >
@@ -205,7 +205,7 @@ export function AnimalDetail({ animalId }) {
 
       <section className="grid gap-3">
         <h2 className="type-section-title">Feeding plan</h2>
-        <Card className="bg-background/50 p-4">
+        <Card className="bg-tinted-panel p-4">
           {recipe ? (
             <dl className="grid gap-4 sm:grid-cols-3">
               <div>
@@ -264,9 +264,9 @@ export function AnimalDetail({ animalId }) {
         ) : historyError ? (
           <div
             role="alert"
-            className="flex flex-col gap-3 rounded-card border border-accent/30 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-card border border-attention/30 bg-attention-tint p-4 sm:flex-row sm:items-center sm:justify-between"
           >
-            <p className="text-sm text-accent">{historyError}</p>
+            <p className="text-sm text-ink">{historyError}</p>
             <Button variant="secondary" onClick={loadHistory}>
               Try again
             </Button>
@@ -295,7 +295,7 @@ export function AnimalDetail({ animalId }) {
                     </span>
                     <Badge
                       dot
-                      variant={log.status === "fed" ? "primary" : "neutral"}
+                      variant={log.status === "fed" ? "fed" : "attention"}
                     >
                       {log.status === "fed" ? "Fed" : "Skipped"}
                     </Badge>

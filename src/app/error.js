@@ -20,7 +20,7 @@ export default function Error({ error, reset }) {
       <div className="flex flex-col-reverse gap-2 sm:flex-row">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center justify-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-primary/5"
+          className="inline-flex min-h-11 items-center justify-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-tinted-panel"
         >
           Return to dashboard
         </Link>

@@ -60,11 +60,19 @@ export function ToastProvider({ children }) {
               }}
               className={`pointer-events-auto flex min-h-12 w-full items-center justify-between gap-3 rounded-control border bg-surface px-4 py-2 text-sm shadow-soft ${
                 toast.type === "error"
-                  ? "border-accent/40 text-accent"
-                  : "border-border text-ink"
+                  ? "border-attention/30 bg-attention-tint text-ink"
+                  : "border-fed/30 bg-fed-tint text-ink"
               }`}
             >
-              <span>{toast.message}</span>
+              <span className="flex items-start gap-2">
+                <span
+                  aria-hidden="true"
+                  className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                    toast.type === "error" ? "bg-attention" : "bg-fed"
+                  }`}
+                />
+                {toast.message}
+              </span>
               <button
                 type="button"
                 aria-label="Dismiss notification"

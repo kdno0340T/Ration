@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
@@ -13,28 +13,11 @@ import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useFeeding } from "@/context/feeding-context";
 import { useToast } from "@/context/toast-context";
+import {
+  feedingSessions as sessions,
+  getClosestFeedingSession,
+} from "@/lib/feeding-sessions";
 import { durations, easing } from "@/lib/motion";
-
-const sessions = [
-  { id: "morning", label: "Morning", startHour: 8 },
-  { id: "afternoon", label: "Afternoon", startHour: 13 },
-  { id: "evening", label: "Evening", startHour: 18 },
-];
-
-function getClosestSession() {
-  const now = new Date();
-  const currentMinute = now.getHours() * 60 + now.getMinutes();
-
-  return sessions.reduce((closest, session) => {
-    const distance = Math.abs(session.startHour * 60 - currentMinute);
-    return distance < closest.distance
-      ? { id: session.id, distance }
-      : closest;
-  }, {
-    id: sessions[0].id,
-    distance: Math.abs(sessions[0].startHour * 60 - currentMinute),
-  }).id;
-}
 
 function getStatusLabel(status) {
   if (status === "fed") return "Fed";
@@ -66,6 +49,10 @@ export function FeedingBoard() {
   );
   const [enclosureToComplete, setEnclosureToComplete] = useState(null);
   const [savingEnclosure, setSavingEnclosure] = useState(false);
+  const [recentlyFedAnimalIds, setRecentlyFedAnimalIds] = useState(
+    () => new Set(),
+  );
+  const fedHighlightTimeouts = useRef(new Map());
 
   useEffect(() => {
     const requestedSession = new URLSearchParams(
@@ -76,12 +63,22 @@ export function FeedingBoard() {
         setActiveSession(
           sessions.some((session) => session.id === requestedSession)
             ? requestedSession
-            : getClosestSession(),
+            : getClosestFeedingSession(),
         ),
       0,
     );
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(
+    () => () => {
+      fedHighlightTimeouts.current.forEach((timeout) =>
+        window.clearTimeout(timeout),
+      );
+      fedHighlightTimeouts.current.clear();
+    },
+    [],
+  );
 
   const logsForSession = useMemo(
     () =>
@@ -146,6 +143,23 @@ export function FeedingBoard() {
     });
   }
 
+  function brieflyHighlightFedRow(animalId) {
+    if (reduceMotion) return;
+    const currentTimeout = fedHighlightTimeouts.current.get(animalId);
+    if (currentTimeout) window.clearTimeout(currentTimeout);
+
+    setRecentlyFedAnimalIds((current) => new Set(current).add(animalId));
+    const timeout = window.setTimeout(() => {
+      setRecentlyFedAnimalIds((current) => {
+        const next = new Set(current);
+        next.delete(animalId);
+        return next;
+      });
+      fedHighlightTimeouts.current.delete(animalId);
+    }, 150);
+    fedHighlightTimeouts.current.set(animalId, timeout);
+  }
+
   async function handleMarkFed(animal, portion) {
     if (!animal.recipe_id || portion === null) {
       showToast("Assign a recipe before marking this animal fed.", "error");
@@ -155,6 +169,7 @@ export function FeedingBoard() {
     setAnimalSaving(animal.id, true);
     try {
       await markFed(animal.id, activeSession);
+      brieflyHighlightFedRow(animal.id);
       setSkipAnimalId(null);
       showToast(`${animal.name} marked fed.`);
     } catch (actionError) {
@@ -216,6 +231,11 @@ export function FeedingBoard() {
       const failedCount = results.filter(
         (result) => result.status === "rejected",
       ).length;
+      results.forEach((result, index) => {
+        if (result.status === "fulfilled") {
+          brieflyHighlightFedRow(pendingAnimals[index].id);
+        }
+      });
 
       if (failedCount > 0) {
         const message = `${failedCount} animal${failedCount === 1 ? "" : "s"} could not be marked fed.`;
@@ -234,7 +254,7 @@ export function FeedingBoard() {
 
   return (
     <section className="grid gap-5">
-      <Card className="grid gap-4 p-4">
+      <Card className="grid gap-4 bg-surface p-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="type-label">
@@ -272,12 +292,12 @@ export function FeedingBoard() {
               duration: reduceMotion ? 0 : durations.entrance,
               ease: easing,
             }}
-            className="h-full rounded-full bg-primary"
+            className="h-full rounded-full bg-fed"
           />
         </div>
       </Card>
 
-      <div role="tablist" aria-label="Feeding session" className="flex border-b border-border">
+      <div role="tablist" aria-label="Feeding session"       className="flex border-b border-border">
         {sessions.map((session) => (
           <button
             key={session.id}
@@ -315,9 +335,9 @@ export function FeedingBoard() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-card border border-accent/30 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-card border border-attention/30 bg-attention-tint p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-sm text-accent">{error}</p>
+          <p className="text-sm text-ink">{error}</p>
           <Button variant="secondary" onClick={refetch}>
             Try again
           </Button>
@@ -341,7 +361,7 @@ export function FeedingBoard() {
           action={
             <Link
               href="/animals"
-              className="inline-flex min-h-11 items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-primary/5"
+              className="inline-flex min-h-11 items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-tinted-panel"
             >
               Open animals
             </Link>
@@ -438,7 +458,11 @@ export function FeedingBoard() {
                                   duration: reduceMotion ? 0 : durations.micro,
                                   ease: easing,
                                 }}
-                                className="grid gap-3 p-4 sm:px-5"
+                                className={`grid gap-3 p-4 transition-colors duration-150 motion-reduce:transition-none sm:px-5 ${
+                                  recentlyFedAnimalIds.has(animal.id)
+                                    ? "bg-fed-tint"
+                                    : ""
+                                }`}
                               >
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="min-w-0">
@@ -448,7 +472,7 @@ export function FeedingBoard() {
                                     >
                                       {animal.name}
                                     </Link>
-                                    <p className="type-caption mt-1">
+                                    <p className="mt-1 font-mono text-xs text-muted">
                                       {animal.tag}
                                     </p>
                                   </div>
@@ -456,10 +480,10 @@ export function FeedingBoard() {
                                     dot
                                     variant={
                                       log?.status === "fed"
-                                        ? "primary"
+                                        ? "fed"
                                         : log?.status === "skipped"
-                                          ? "neutral"
-                                          : "outline"
+                                          ? "attention"
+                                          : "pending"
                                     }
                                   >
                                     {getStatusLabel(log?.status)}
@@ -494,12 +518,13 @@ export function FeedingBoard() {
                                     )}
                                 </div>
 
-                                <div className="flex flex-wrap gap-2">
+                                <div className="grid grid-cols-2 gap-2 sm:flex">
                                   <Button
-                                    size="sm"
+                                    size="lg"
+                                    className="w-full sm:w-auto"
                                     variant={
                                       log?.status === "fed"
-                                        ? "primary"
+                                        ? "fed"
                                         : "secondary"
                                     }
                                     aria-pressed={log?.status === "fed"}
@@ -512,10 +537,11 @@ export function FeedingBoard() {
                                     Fed
                                   </Button>
                                   <Button
-                                    size="sm"
+                                    size="lg"
+                                    className="w-full sm:w-auto"
                                     variant={
                                       log?.status === "skipped"
-                                        ? "primary"
+                                        ? "attention"
                                         : "secondary"
                                     }
                                     aria-pressed={log?.status === "skipped"}
@@ -546,7 +572,7 @@ export function FeedingBoard() {
                                         duration: reduceMotion ? 0 : durations.micro,
                                         ease: easing,
                                       }}
-                                      className="grid gap-3 rounded-card border border-border bg-background/60 p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end"
+                                      className="grid gap-3 rounded-card border border-border bg-tinted-panel p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end"
                                       onSubmit={(event) => {
                                         event.preventDefault();
                                         void handleMarkSkipped(animal);

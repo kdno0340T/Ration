@@ -1,32 +1,37 @@
 const variants = {
-  neutral: { text: "text-muted", dot: "bg-muted" },
-  primary: { text: "text-primary", dot: "bg-primary" },
-  accent: { text: "text-accent", dot: "bg-accent" },
-  outline: { text: "text-muted", dot: "bg-border" },
+  fed: { text: "text-ink", tint: "bg-fed-tint", dot: "bg-fed" },
+  pending: {
+    text: "text-ink",
+    tint: "bg-pending-tint",
+    dot: "bg-pending",
+  },
+  attention: {
+    text: "text-ink",
+    tint: "bg-attention-tint",
+    dot: "bg-attention",
+  },
+  neutral: {
+    text: "text-ink",
+    tint: "bg-neutral-status-tint",
+    dot: "bg-neutral-status",
+  },
 };
 
 export function Badge({
   children,
   variant = "neutral",
-  dot = false,
   className = "",
 }) {
   const colors = variants[variant] || variants.neutral;
 
   return (
     <span
-      className={`inline-flex min-h-6 items-center text-xs font-medium ${
-        dot
-          ? `gap-1.5 px-0 py-0 ${colors.text}`
-          : `rounded-full border border-border bg-background px-2.5 py-1 ${colors.text}`
-      } ${className}`}
+      className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 text-xs font-medium ${colors.text} ${colors.tint} ${className}`}
     >
-      {dot && (
-        <span
-          aria-hidden="true"
-          className={`h-1.5 w-1.5 shrink-0 rounded-full ${colors.dot}`}
-        />
-      )}
+      <span
+        aria-hidden="true"
+        className={`h-2 w-2 shrink-0 rounded-full ${colors.dot}`}
+      />
       {children}
     </span>
   );

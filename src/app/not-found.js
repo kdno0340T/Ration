@@ -16,7 +16,7 @@ export default function NotFound() {
       />
       <Link
         href="/"
-        className="inline-flex min-h-11 w-fit items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-primary/5"
+        className="inline-flex min-h-11 w-fit items-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-tinted-panel"
       >
         Return to dashboard
       </Link>

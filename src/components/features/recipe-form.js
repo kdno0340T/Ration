@@ -208,7 +208,7 @@ export function RecipeForm({ recipe, onSaved, onCancel }) {
       {formError && (
         <p
           role="alert"
-          className="rounded-control border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+          className="rounded-control border border-attention/30 bg-attention-tint px-3 py-2 text-sm text-ink"
         >
           {formError}
         </p>
@@ -281,7 +281,7 @@ export function RecipeForm({ recipe, onSaved, onCancel }) {
         </div>
 
         {ingredientErrors.list && (
-          <p role="alert" className="text-sm text-accent">
+          <p role="alert" className="text-sm text-ink">
             {ingredientErrors.list}
           </p>
         )}
@@ -290,7 +290,7 @@ export function RecipeForm({ recipe, onSaved, onCancel }) {
           {values.ingredients.map((ingredient, index) => (
             <div
               key={ingredient.key}
-              className="grid items-start gap-3 rounded-card border border-border bg-background/50 p-3 sm:grid-cols-[minmax(0,1fr)_8rem_6rem_2.75rem]"
+              className="grid items-start gap-3 rounded-card border border-border bg-tinted-panel p-3 sm:grid-cols-[minmax(0,1fr)_8rem_6rem_2.75rem]"
             >
               <Input
                 label={`Ingredient ${index + 1}`}

@@ -12,7 +12,7 @@ export function EmptyState({
         aria-hidden="true"
         viewBox="0 0 72 48"
         fill="none"
-        className="mb-1 h-12 w-[4.5rem] text-ink/70"
+        className="mb-1 h-12 w-[4.5rem] text-ink"
       >
         <path
           d="M12 28h48l-4.5 12h-39L12 28Z"
@@ -27,7 +27,7 @@ export function EmptyState({
           strokeLinecap="round"
         />
       </svg>
-      <h2 className="font-serif text-xl text-ink">{title}</h2>
+      <h2 className="type-section-title">{title}</h2>
       {description && (
         <p className="max-w-xl text-sm leading-6 text-muted">{description}</p>
       )}

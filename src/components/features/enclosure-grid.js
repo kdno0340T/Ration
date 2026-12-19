@@ -80,9 +80,9 @@ export function EnclosureGrid() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-card border border-accent/30 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-card border border-attention/30 bg-attention-tint p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-sm text-accent">{error}</p>
+          <p className="text-sm text-ink">{error}</p>
           <Button variant="secondary" onClick={refetch}>
             Try again
           </Button>
@@ -147,7 +147,7 @@ export function EnclosureGrid() {
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
                   transition={{ duration: reduceMotion ? 0 : durations.micro, ease: easing }}
                 >
-                  <Card className="h-full overflow-hidden transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-soft">
+                  <Card className="h-full overflow-hidden transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-soft motion-reduce:hover:translate-y-0">
                     <div className="grid gap-3 p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
@@ -167,7 +167,7 @@ export function EnclosureGrid() {
                           </p>
                         </div>
                         {isOverCapacity && (
-                          <Badge dot variant="accent">Over capacity</Badge>
+                          <Badge variant="attention">Over capacity</Badge>
                         )}
                       </div>
 
@@ -177,7 +177,7 @@ export function EnclosureGrid() {
                           <span
                             className={
                               isOverCapacity
-                                ? "text-right font-medium tabular-nums text-accent"
+                                ? "text-right font-medium tabular-nums text-attention"
                                 : "text-right tabular-nums text-ink"
                             }
                           >
@@ -207,12 +207,12 @@ export function EnclosureGrid() {
                               ease: easing,
                             }}
                             className={`h-full rounded-full ${
-                              isNearCapacity ? "bg-accent" : "bg-primary"
+                              isNearCapacity ? "bg-attention" : "bg-primary"
                             }`}
                           />
                         </div>
                         {isNearCapacity && !isOverCapacity && (
-                          <p className="text-xs text-accent">
+                          <p className="text-xs text-attention">
                             Near capacity
                           </p>
                         )}
@@ -271,7 +271,7 @@ export function EnclosureGrid() {
                             duration: reduceMotion ? 0 : durations.micro,
                             ease: easing,
                           }}
-                          className="overflow-hidden border-t border-border bg-background/50 px-5 py-4"
+                          className="overflow-hidden border-t border-border bg-tinted-panel px-5 py-4"
                         >
                           <h3 className="text-xs font-medium uppercase tracking-wide text-muted">
                             Animals housed here
@@ -341,7 +341,7 @@ export function EnclosureGrid() {
             {deleteError && (
               <p
                 role="alert"
-                className="rounded-control border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+                className="rounded-control border border-attention/30 bg-attention-tint px-3 py-2 text-sm text-ink"
               >
                 {deleteError}
               </p>

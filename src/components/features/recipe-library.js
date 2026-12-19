@@ -85,9 +85,9 @@ export function RecipeLibrary() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-card border border-accent/30 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-card border border-attention/30 bg-attention-tint p-4 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-sm text-accent">{error}</p>
+          <p className="text-sm text-ink">{error}</p>
           <Button variant="secondary" onClick={refetch}>
             Try again
           </Button>
@@ -145,7 +145,7 @@ export function RecipeLibrary() {
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
                   transition={{ duration: reduceMotion ? 0 : durations.micro, ease: easing }}
                 >
-                  <Card className="flex h-full flex-col p-4 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-soft">
+                  <Card className="flex h-full flex-col p-4 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-soft motion-reduce:hover:translate-y-0">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h2 className="type-section-title">
@@ -155,13 +155,13 @@ export function RecipeLibrary() {
                           {recipe.description || "No description recorded."}
                         </p>
                       </div>
-                      <Badge variant={animalCount > 0 ? "primary" : "neutral"}>
+                      <Badge variant="neutral">
                         {animalCount}{" "}
                         {animalCount === 1 ? "animal" : "animals"}
                       </Badge>
                     </div>
 
-                    <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-border bg-background/60 px-3 py-3">
+                    <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-border bg-tinted-panel px-3 py-3">
                       <div>
                         <dt className="type-label leading-5">
                           Daily grams per kg body weight
@@ -280,7 +280,7 @@ export function RecipeLibrary() {
             {deleteError && (
               <p
                 role="alert"
-                className="rounded-control border border-accent/30 bg-accent/10 px-3 py-2 text-sm text-accent"
+                className="rounded-control border border-attention/30 bg-attention-tint px-3 py-2 text-sm text-ink"
               >
                 {deleteError}
               </p>
