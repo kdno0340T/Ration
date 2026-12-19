@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f5f0;
+  --surface: #ffffff;
+  --ink: #1c1f1d;
+  --muted: #5f6661;
+  --border: #e4e0d6;
+  --primary: #1f4d3a;
+  --accent: #b4643c;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--motion-ease);
+  --ease-out: var(--motion-ease);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-newsreader);
+  --radius-control: 0.5rem;
+  --radius-card: 0.5rem;
+  --shadow-soft: 0 3px 10px rgb(28 31 29 / 6%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.type-page-title {
+  color: var(--ink);
+  font-family: var(--font-newsreader), serif;
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.type-section-title {
+  color: var(--ink);
+  font-family: var(--font-newsreader), serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.type-label {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.type-value {
+  color: var(--ink);
+  font-family: var(--font-newsreader), serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.type-caption {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .kitchen-sheet,
+  .kitchen-sheet * {
+    visibility: visible;
+  }
+
+  .kitchen-sheet {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: var(--surface);
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .kitchen-sheet,
+  .kitchen-sheet * {
+    box-shadow: none !important;
+  }
+
+  .kitchen-sheet table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .kitchen-sheet tr {
+    break-inside: avoid;
+  }
+}

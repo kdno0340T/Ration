@@ -1,0 +1,42 @@
+"use client";
+
+import { useId } from "react";
+
+export function Textarea({
+  id,
+  label,
+  hint,
+  error,
+  className = "",
+  ...props
+}) {
+  const generatedId = useId();
+  const textareaId = id || generatedId;
+  const messageId = `${textareaId}-message`;
+  const message = error || hint;
+
+  return (
+    <div className="grid gap-2">
+      {label && (
+        <label htmlFor={textareaId} className="type-label">
+          {label}
+        </label>
+      )}
+      <textarea
+        id={textareaId}
+        aria-invalid={Boolean(error)}
+        aria-describedby={message ? messageId : undefined}
+        className={`min-h-28 w-full resize-y rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/75 transition-colors hover:border-primary/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-background disabled:text-muted ${className}`}
+        {...props}
+      />
+      {message && (
+        <p
+          id={messageId}
+          className={`text-sm ${error ? "text-accent" : "text-muted"}`}
+        >
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}
